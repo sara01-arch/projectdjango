@@ -1,0 +1,29 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block title %} {{productDetail.product_name}} page | Coffee Shop {% endblock %}
+{% block content %}
+
+<main class="container">
+    <div class="row">
+        <div class="col-12 col-md-6">
+            <img src="{{productDetail.product_image.url}}" alt="" class="img-fluid"> 
+        </div>
+            <div class="col-12 col-md-6">
+                <h1>{{productDetail.product_name}}</h1>
+                <p>{{productDetail.product_description}}</p>
+                {% if productDetail.sale.price_sale %}
+                <p><s>{{productDetail.product_price}}</s> ${{productDetail.sale.price_sale}}</p>
+                <p>{{productDetail.sale.price_sale}}</p>
+                {% else %}
+                <p>${{productDetail.product_price}}</p>
+                {% endif %}
+                <h3>Ingredients</h3>
+                <ul>
+                    {% for ingredient in productDetail.product_ingredients.all %}
+                    <li>{{ ingredient.ingredient_name }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+</main>
+{% endblock%}
