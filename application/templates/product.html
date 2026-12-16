@@ -1,0 +1,35 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}Products | Coffee Shop{% endblock %}
+
+{% block content %}
+
+<main>
+    <section class="service container">
+        <div class="row">
+            {% for product in products %}
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <div class="card">
+                    <img src="{{ product.product_image.url }}"
+                         class="card-img-top"
+                         alt="{{ product.product_name }}">
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.product_name }}</h5>
+                        <p class="card-text">{{ product.product_desc }}</p>
+
+                        <a href="{% url 'detailProductPage' product.product_slug %}"
+                           class="btn btn-primary">
+                            Read More
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No products available.</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}
